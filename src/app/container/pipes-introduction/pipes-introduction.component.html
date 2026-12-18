@@ -1,0 +1,58 @@
+<h1 class="bg-dark text-center text-white p-2">Simple pipes Task..!!</h1>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info">{{title}}</p>
+            <p class="alert alert-warning">{{title|uppercase}}</p>
+            <p class="alert alert-danger">{{title|lowercase}}</p>
+            <p class="alert alert-primary">{{title|titlecase}}</p>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h1 class="text-center">--THE ULTIMATE CODERS CORCES--</h1>
+    <div class="row">
+        <div class="col-md-12 mt-5" *ngFor="let corse of corseArr">
+            <div class="card">
+                <div class="card-header bg-dark text-center text-white">
+                    <strong> {{corse.title}} </strong>
+                </div>
+                <div class="card-body">
+                    <p><strong>Information :</strong> {{corse.discription}}</p>
+                    <p><strong>CORSE FEES :</strong>{{corse.fees |currency:'INR'}}</p>
+                    <P><strong>PLACE STUDENT :</strong>{{corse.student |number}}</P>
+                    <p><strong>CORSE RATING :</strong>{{corse.rating | number :'1.2-2'}}</p>
+                    <P><strong>ADDMITION OPEN :</strong>{{corse.startDate|date :'medium'}}</P>
+                    <P><strong>ADDMITION CLOSE :</strong>{{corse.endDate|date :'medium'}}</P>
+                </div>
+                <div class="card-footer d-flex justify-content-between alert alert-primary m-0">
+                    <button class="btn btn-outline-primary">Intrested</button>
+                    <button class="btn btn-outline-danger">NotIntrested</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h1 class="text-center">--Paramaterise Pipes--</h1>
+    <div class="row">
+        <div class="col-md-12">
+            <strong>
+                <p class="alert alert-danger">{{Information}}</p>
+            </strong>
+            <strong>
+                <p class="alert alert-info">{{Information | summary :50}}</p>
+            </strong>
+
+            <strong>
+                <p class="alert alert-warning">{{Information | summary :30}}</p>
+            </strong>
+
+             <strong>
+                <p class="alert alert-primary">{{Information | summary :20}}</p>
+            </strong>
+        </div>
+    </div>
+</div>
